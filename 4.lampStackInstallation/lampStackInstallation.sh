@@ -4,7 +4,7 @@
 set -euo pipefail
 
 # read from the inventory file
-source /home/netautomator/Network-Automation-Projects/4.lampStackInstallation/inventory/inventory.txt
+source /home/infraadmin/Network-Automation-Projects/4.lampStackInstallation/inventory/inventory.txt
 
 # check if the server is up
 echo -e "Task 1 - Checking if the server is up...\n"
@@ -40,19 +40,19 @@ setupLAMPStack(){
     ssh $serverIP "php -v"
 
     echo -e "Subtask 2.7 - Create a database user to use for loggin into phpMyAdmin...\n"
-    ssh $serverIP "mysql < /home/netautomator/Network-Automation-Projects/4.lampStackInstallation/scripts/dbSetup.sql"
+    ssh $serverIP "mysql" < /home/infraadmin/Network-Automation-Projects/4.lampStackInstallation/scripts/dbSetup.sql
 
     echo -e "Subtask 2.8 - Installing phpMyAdmin...\n"
     ssh $serverIP "cd /var/www/html && wget https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.tar.gz"
 
     echo -e "Subtask 2.9 - Extracting the archive, renaming and setting the correct permissions...\n"
-    ssh $serverIP "tar -xvzf phpMyAdmin-latest-all-languages.tar.gz"
-    ssh $serverIP "rm phpMyAdmin-latest-all-languages.tar.gz"
-    ssh $serverIP "mv phpMyAdmin-5.2.2-all-languages phpmyadmin"
-    ssh $serverIP "chown -R www-data:www-data phpmyadmin/"
+    ssh $serverIP "cd /var/www/html && tar -xvzf phpMyAdmin-latest-all-languages.tar.gz"
+    ssh $serverIP "cd /var/www/html && rm phpMyAdmin-latest-all-languages.tar.gz"
+    ssh $serverIP "cd /var/www/html && mv phpMyAdmin-*-all-languages phpmyadmin"
+    ssh $serverIP "cd /var/www/html && chown -R www-data:www-data phpmyadmin/"
 
     echo -e "Subtask 2.10 - Creating a virtual host file to configure phpMyAdmin to be accessible via a domain name...\n"
-    rsync -avz /home/netautomator/Network-Automation-Projects/4.lampStackInstallation/templates/phpmyadmin.conf $serverIPAddress:/etc/apache2/sites-available/phpmyadmin.conf
+    rsync -avz /home/infraadmin/Network-Automation-Projects/4.lampStackInstallation/templates/phpmyadmin.conf $serverIP:/etc/apache2/sites-available/phpmyadmin.conf
     ssh $serverIP "ls /etc/apache2/sites-available"
 
     echo -e "Subtask 2.11 - Enabling the Apache configuration files for Wordpress...\n"
@@ -64,8 +64,10 @@ setupLAMPStack(){
 
     echo -e "Subtask 2.13 - Restarting Apache...\n"
     ssh $serverIP "systemctl restart apache2"
+    ssh $serverIP "systemctl status apache2 --no-pager"
 
 }
 
 # main execution section
+echo -e "Task 2 - Installing and setting up LAMP stack...\n"
 setupLAMPStack $lampServer

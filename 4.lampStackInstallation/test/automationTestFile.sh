@@ -1,12 +1,12 @@
 #!/bin/bash
 
 # convert files to unix format
-dos2unix /home/netautomator/Network-Automation-Projects/4.lampStackInstallation/inventory/inventory.txt
-dos2unix /home/netautomator/Network-Automation-Projects/4.lampStackInstallation/lampStackInstallation.sh
+dos2unix /home/infraadmin/Network-Automation-Projects/4.lampStackInstallation/inventory/inventory.txt
+dos2unix /home/infraadmin/Network-Automation-Projects/4.lampStackInstallation/lampStackInstallation.sh
 
 # make files executable
-chmod u+x /home/netautomator/Network-Automation-Projects/4.lampStackInstallation/inventory/inventory.txt
-chmod u+x /home/netautomator/Network-Automation-Projects/4.lampStackInstallation/lampStackInstallation.sh
+chmod u+x /home/infraadmin/Network-Automation-Projects/4.lampStackInstallation/inventory/inventory.txt
+chmod u+x /home/infraadmin/Network-Automation-Projects/4.lampStackInstallation/lampStackInstallation.sh
 
 # run automation file
-/home/netautomator/Network-Automation-Projects/4.lampStackInstallation/lampStackInstallation.sh
+/home/infraadmin/Network-Automation-Projects/4.lampStackInstallation/lampStackInstallation.sh
